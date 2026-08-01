@@ -720,6 +720,7 @@ const btnConfirm = document.getElementById('btn-confirm');
 const btnGuide = document.getElementById('btn-guide');
 const btnDeleteLast = document.getElementById('btn-delete-last');
 const btnClearWord = document.getElementById('btn-clear-word');
+const btnRandom = document.getElementById('btn-random');
 
 // ─── Initialize ────────────────────────────────────────────────
 function init() {
@@ -727,6 +728,7 @@ function init() {
   setupModeNav();
   setupCanvasControls();
   setupWordControls();
+  setupRandomBtn();
   renderCharGrid();
   createSakuraPetals();
 
@@ -892,6 +894,27 @@ function setupModeNav() {
       if (firstChar) selectCharacter(firstChar);
     });
   });
+}
+
+function setupRandomBtn() {
+  if (btnRandom) {
+    btnRandom.addEventListener('click', () => {
+      const chars = CHARACTER_DATA[currentMode];
+      if (chars && chars.length > 0) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        const charData = chars[randomIndex];
+        selectCharacter(charData);
+        
+        // Scroll the button into view if possible
+        const activeBtn = Array.from(charGrid.querySelectorAll('.char-btn')).find(
+          btn => btn.querySelector('.char-jp').textContent === charData.char
+        );
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
+  }
 }
 
 // ─── Character Grid ────────────────────────────────────────────
