@@ -791,7 +791,7 @@ function continueStroke(e) {
   currentStroke.push(pos);
 
   // Draw smooth line
-  ctx.lineWidth = 3.5;
+  ctx.lineWidth = 15;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#3d1f2e';
@@ -845,7 +845,7 @@ function handleTouchEnd(e) {
 function redrawCanvas() {
   ctx.clearRect(0, 0, canvas.width / window.devicePixelRatio, canvas.height / window.devicePixelRatio);
 
-  ctx.lineWidth = 3.5;
+  ctx.lineWidth = 15;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#3d1f2e';
