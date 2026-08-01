@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practica la escritura de japonés: Hiragana, Katakana y Kanji con un lienzo interactivo y animaciones estilo Sakura.">
+  <title>日本語の練習 — Práctica de Escritura Japonesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sakura petals background container -->
+  <div id="sakura-container" aria-hidden="true"></div>
+
+  <!-- Cherry blossom tree branch (right side) -->
+  <div class="branch-decor" aria-hidden="true">
+    <svg viewBox="0 0 400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main trunk coming from the right -->
+      <path d="M420 900 Q410 800 395 700 Q385 620 390 550 Q395 480 380 400 Q370 340 375 280 Q380 220 370 160 Q365 120 370 80 Q375 40 380 0"
+            stroke="#8d6355" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <!-- Trunk shadow/depth -->
+      <path d="M420 900 Q410 800 395 700 Q385 620 390 550 Q395 480 380 400 Q370 340 375 280 Q380 220 370 160 Q365 120 370 80 Q375 40 380 0"
+            stroke="#6d4c41" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.2"/>
+      <!-- Trunk highlight -->
+      <path d="M415 880 Q408 790 394 695 Q386 625 391 555 Q394 490 381 405"
+            stroke="#a1887f" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- Branch 1 (top, extending far left) -->
+      <path d="M372 100 Q340 90 300 105 Q260 120 220 110 Q180 100 140 120 Q110 135 80 125"
+            stroke="#8d6355" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <!-- Sub-branch 1a -->
+      <path d="M280 112 Q265 85 245 75 Q230 68 210 72"
+            stroke="#8d6355" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Sub-branch 1b -->
+      <path d="M180 108 Q170 80 155 70"
+            stroke="#8d6355" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Branch 2 (upper-mid, medium length) -->
+      <path d="M378 200 Q350 185 310 195 Q275 205 240 190 Q210 178 175 188"
+            stroke="#8d6355" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.55"/>
+      <!-- Sub-branch 2a -->
+      <path d="M300 197 Q285 170 270 162"
+            stroke="#8d6355" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+      <!-- Sub-branch 2b going down -->
+      <path d="M250 193 Q245 215 230 230 Q220 240 205 238"
+            stroke="#8d6355" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Branch 3 (mid, shorter) -->
+      <path d="M382 320 Q360 305 330 315 Q300 325 275 310 Q255 300 240 308"
+            stroke="#8d6355" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Sub-branch 3a -->
+      <path d="M315 318 Q305 290 290 280"
+            stroke="#8d6355" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Branch 4 (lower, small) -->
+      <path d="M388 450 Q370 440 345 448 Q320 456 300 445"
+            stroke="#8d6355" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+
+      <!-- Branch 5 (lowest, tiny) -->
+      <path d="M392 560 Q380 550 360 555 Q345 560 330 552"
+            stroke="#8d6355" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- ===== CHERRY BLOSSOMS (5-petal flowers) ===== -->
+
+      <!-- Blossom cluster on Branch 1 -->
+      <g transform="translate(130, 118)" opacity="0.75">
+        <circle r="11" fill="#f8bbd0"/><circle r="7" fill="#fce4ec"/>
+        <circle cx="-14" cy="-6" r="8" fill="#f48fb1" opacity="0.6"/>
+        <circle cx="12" cy="-8" r="9" fill="#f8bbd0" opacity="0.7"/>
+        <circle cx="0" cy="0" r="3" fill="#e91e63" opacity="0.3"/>
+      </g>
+      <g transform="translate(220, 108)" opacity="0.7">
+        <circle r="13" fill="#f8bbd0"/><circle r="8" fill="#fce4ec"/>
+        <circle cx="-15" cy="-5" r="9" fill="#f48fb1" opacity="0.5"/>
+        <circle cx="14" cy="-7" r="10" fill="#f8bbd0" opacity="0.65"/>
+        <circle cx="-8" cy="10" r="7" fill="#f48fb1" opacity="0.5"/>
+        <circle cx="0" cy="0" r="3.5" fill="#e91e63" opacity="0.25"/>
+      </g>
+      <g transform="translate(90, 122)" opacity="0.6">
+        <circle r="9" fill="#f48fb1"/><circle r="5" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(210, 72)" opacity="0.65">
+        <circle r="10" fill="#f8bbd0"/><circle r="6" fill="#fce4ec"/>
+        <circle cx="11" cy="-4" r="7" fill="#f48fb1" opacity="0.5"/>
+        <circle cx="0" cy="0" r="2.5" fill="#e91e63" opacity="0.3"/>
+      </g>
+      <g transform="translate(155, 70)" opacity="0.55">
+        <circle r="8" fill="#f8bbd0"/><circle r="5" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(300, 106)" opacity="0.7">
+        <circle r="10" fill="#f48fb1"/><circle r="6" fill="#fce4ec"/>
+        <circle cx="-12" cy="3" r="7" fill="#f8bbd0" opacity="0.6"/>
+        <circle cx="0" cy="0" r="3" fill="#e91e63" opacity="0.25"/>
+      </g>
+
+      <!-- Blossom cluster on Branch 2 -->
+      <g transform="translate(260, 165)" opacity="0.65">
+        <circle r="9" fill="#f8bbd0"/><circle r="5.5" fill="#fce4ec"/>
+        <circle cx="10" cy="-5" r="7" fill="#f48fb1" opacity="0.5"/>
+        <circle cx="0" cy="0" r="2.5" fill="#e91e63" opacity="0.3"/>
+      </g>
+      <g transform="translate(185, 186)" opacity="0.7">
+        <circle r="12" fill="#f8bbd0"/><circle r="7" fill="#fce4ec"/>
+        <circle cx="-13" cy="-4" r="8" fill="#f48fb1" opacity="0.55"/>
+        <circle cx="11" cy="-8" r="9" fill="#f8bbd0" opacity="0.6"/>
+        <circle cx="0" cy="0" r="3" fill="#e91e63" opacity="0.25"/>
+      </g>
+      <g transform="translate(310, 195)" opacity="0.6">
+        <circle r="8" fill="#f48fb1"/><circle r="5" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(210, 232)" opacity="0.55">
+        <circle r="9" fill="#f8bbd0"/><circle r="5" fill="#fce4ec"/>
+        <circle cx="-10" cy="4" r="6" fill="#f48fb1" opacity="0.5"/>
+      </g>
+
+      <!-- Blossom cluster on Branch 3 -->
+      <g transform="translate(285, 280)" opacity="0.6">
+        <circle r="9" fill="#f8bbd0"/><circle r="5" fill="#fce4ec"/>
+        <circle cx="10" cy="-3" r="6" fill="#f48fb1" opacity="0.5"/>
+      </g>
+      <g transform="translate(248, 306)" opacity="0.65">
+        <circle r="11" fill="#f8bbd0"/><circle r="6.5" fill="#fce4ec"/>
+        <circle cx="-12" cy="-5" r="7" fill="#f48fb1" opacity="0.55"/>
+        <circle cx="0" cy="0" r="3" fill="#e91e63" opacity="0.25"/>
+      </g>
+      <g transform="translate(330, 316)" opacity="0.55">
+        <circle r="8" fill="#f48fb1"/><circle r="4.5" fill="#fce4ec"/>
+      </g>
+
+      <!-- Blossom on Branch 4 -->
+      <g transform="translate(305, 443)" opacity="0.6">
+        <circle r="10" fill="#f8bbd0"/><circle r="6" fill="#fce4ec"/>
+        <circle cx="11" cy="-4" r="7" fill="#f48fb1" opacity="0.5"/>
+        <circle cx="0" cy="0" r="2.5" fill="#e91e63" opacity="0.25"/>
+      </g>
+      <g transform="translate(345, 450)" opacity="0.5">
+        <circle r="7" fill="#f48fb1"/><circle r="4" fill="#fce4ec"/>
+      </g>
+
+      <!-- Blossom on Branch 5 -->
+      <g transform="translate(335, 550)" opacity="0.5">
+        <circle r="8" fill="#f8bbd0"/><circle r="5" fill="#fce4ec"/>
+        <circle cx="-9" cy="3" r="5.5" fill="#f48fb1" opacity="0.5"/>
+      </g>
+
+      <!-- Small buds along trunk -->
+      <g transform="translate(375, 140)" opacity="0.4">
+        <circle r="4" fill="#f48fb1"/><circle r="2.5" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(385, 370)" opacity="0.35">
+        <circle r="5" fill="#f8bbd0"/><circle r="3" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(390, 500)" opacity="0.3">
+        <circle r="4" fill="#f48fb1"/><circle r="2.5" fill="#fce4ec"/>
+      </g>
+      <g transform="translate(393, 640)" opacity="0.25">
+        <circle r="3.5" fill="#f8bbd0"/><circle r="2" fill="#fce4ec"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">日本語の練習</h1>
+      <p class="app-subtitle">Práctica de Escritura Japonesa</p>
+      <nav class="mode-nav" id="mode-nav" role="tablist" aria-label="Modo de práctica">
+        <button class="mode-btn active" data-mode="hiragana" role="tab" aria-selected="true" id="tab-hiragana">
+          <span class="mode-jp">ひらがな</span>
+          <span class="mode-label">Hiragana</span>
+        </button>
+        <button class="mode-btn" data-mode="katakana" role="tab" aria-selected="false" id="tab-katakana">
+          <span class="mode-jp">カタカナ</span>
+          <span class="mode-label">Katakana</span>
+        </button>
+        <button class="mode-btn" data-mode="kanji" role="tab" aria-selected="false" id="tab-kanji">
+          <span class="mode-jp">漢字</span>
+          <span class="mode-label">Kanji</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main content area -->
+    <main class="main-content">
+
+      <!-- Left sidebar: character selector -->
+      <aside class="char-sidebar" id="char-sidebar" aria-label="Selección de carácter">
+        <h2 class="sidebar-title">文字 <span class="sidebar-subtitle">Caracteres</span></h2>
+        <div class="char-grid" id="char-grid">
+          <!-- Characters injected by JS -->
+        </div>
+      </aside>
+
+      <!-- Center: Drawing canvas -->
+      <section class="canvas-section" aria-label="Panel de dibujo">
+        <div class="canvas-wrapper" id="canvas-wrapper">
+          <div class="guide-label" id="guide-label" aria-hidden="true"></div>
+          <canvas id="draw-canvas" width="400" height="400"></canvas>
+          <div class="romaji-hint" id="canvas-romaji"></div>
+        </div>
+        <div class="canvas-controls">
+          <button class="ctrl-btn" id="btn-undo" title="Deshacer trazo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13a4 4 0 010 8H9"/><path d="M3 10l5-5M3 10l5 5"/></svg>
+            Deshacer
+          </button>
+          <button class="ctrl-btn" id="btn-clear" title="Limpiar lienzo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+            Limpiar
+          </button>
+          <button class="ctrl-btn confirm" id="btn-confirm" title="Confirmar carácter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Confirmar
+          </button>
+          <button class="ctrl-btn guide-toggle" id="btn-guide" title="Modo Guía">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Guía
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Word builder -->
+      <section class="word-builder" aria-label="Constructor de palabras">
+        <h2 class="builder-title">言葉を作る <span class="builder-subtitle">Construir Palabras</span></h2>
+        <div class="word-display" id="word-display">
+          <div class="word-chars" id="word-chars">
+            <!-- Confirmed characters appear here -->
+            <span class="placeholder-text">Dibuja y confirma caracteres...</span>
+          </div>
+        </div>
+        <div class="word-controls">
+          <button class="ctrl-btn small" id="btn-delete-last" title="Borrar última letra">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+            Borrar última
+          </button>
+          <button class="ctrl-btn small" id="btn-clear-word" title="Limpiar palabra">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+            Limpiar todo
+          </button>
+        </div>
+
+        <!-- Word examples -->
+        <div class="examples-section" id="examples-section">
+          <h3 class="examples-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            例文 <span class="examples-subtitle">Ejemplos de Palabras</span>
+          </h3>
+          <div class="examples-list" id="examples-list">
+            <p class="examples-placeholder">Selecciona un carácter para ver ejemplos...</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
